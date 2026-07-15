@@ -1,0 +1,29 @@
+<!-- pages/login/login.wxml -->
+<view class="page-container login-page">
+  <view class="login-bg-decor">
+    <view class="bg-circle bg-circle-1"></view>
+    <view class="bg-circle bg-circle-2"></view>
+  </view>
+
+  <view class="login-header">
+    <view class="login-logo">
+      <image class="logo-icon" src="/images/app_icon.png" mode="aspectFill" />
+    </view>
+    <view class="login-title">背背能过——每日单词打卡</view>
+    <view class="login-subtitle">CET-4 词汇轻松记</view>
+  </view>
+
+  <view class="login-form">
+    <button class="theme-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      微信一键登录
+    </button>
+
+    <!-- 昵称触发器 -->
+    <input type="nickname" class="nickname-input {{showNickname ? 'nickname-active' : ''}}" focus="{{nicknameFocus}}" bindinput="onNicknameAuto" bindblur="onNicknameBlur"/>
+
+    <view class="agreement-text">
+      <text>登录即表示同意</text>
+      <text class="agreement-link" bindtap="showAgreement">《用户协议》</text>
+    </view>
+  </view>
+</view>

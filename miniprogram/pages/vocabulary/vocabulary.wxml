@@ -1,0 +1,87 @@
+<view class="vocab-container">
+  <!-- 顶部导航区 -->
+  <view class="index-header">
+    <view class="greeting-section">
+      <view class="greeting-text">
+        <text class="greeting">{{greeting}}，</text>
+        <text class="user-name">{{nickname}}</text>
+      </view>
+    </view>
+    <view class="today-date">{{todayStr}}</view>
+  </view>
+
+  <!-- 搜索区（不搜索时居中，搜索时在上方） -->
+  <view class="search-area {{isSearching ? 'searching' : ''}}">
+    <view class="search-bar">
+      <view class="search-input-wrapper">
+        <text class="search-icon"></text>
+        <input
+          class="search-input"
+          placeholder="搜索单词、中文释义…"
+          value="{{searchValue}}"
+          bindinput="onSearchInput"
+          confirm-type="search"
+        />
+        <view class="search-clear" wx:if="{{searchValue}}" catchtap="onClearSearch">
+          <text>✕</text>
+        </view>
+      </view>
+    </view>
+    <text class="search-hint" wx:if="{{!isSearching && !loading}}">输入单词或释义开始搜索</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-tip" wx:if="{{loading}}">
+    <text>加载词库数据...</text>
+  </view>
+
+  <!-- 搜索结果 -->
+  <scroll-view wx:elif="{{isSearching}}" class="search-scroll" scroll-y>
+    <view class="result-header" wx:if="{{searchValue}}">
+      <text class="result-count">共 {{totalResults}} 个结果</text>
+      <text class="result-limit" wx:if="{{searchLimitReached}}">，仅显示前200条</text>
+    </view>
+    <view class="word-list">
+      <view
+        class="word-item"
+        wx:for="{{filteredWords}}"
+        wx:key="word"
+        data-word="{{item}}"
+        bindtap="onWordTap"
+      >
+        <view class="word-main">
+          <text class="word-name">{{item.word}}</text>
+          <text class="word-pos">{{item.partOfSpeech || item.pos}}</text>
+        </view>
+        <view class="word-phonetic" wx:if="{{item.phonetic}}">{{item.phonetic}}</view>
+        <view class="word-def">{{item.definition || item.chinese}}</view>
+        <view class="word-tags">
+          <text class="badge badge-mastered" wx:if="{{item.isMastered}}">已学会</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{filteredWords.length === 0 && searchValue}}">
+      <text>未找到匹配的单词</text>
+    </view>
+  </scroll-view>
+
+  <!-- 详情抽屉 -->
+  <view class="drawer-overlay {{showDrawer ? 'show' : ''}}" bindtap="onCloseDrawer">
+    <view class="drawer-content {{showDrawer ? 'show' : ''}}">
+      <view class="drawer-handle"></view>
+      <view class="drawer-body" wx:if="{{drawerWord}}">
+        <view class="detail-word">{{drawerWord.word}}</view>
+        <view class="detail-phonetic" wx:if="{{drawerWord.phonetic}}">{{drawerWord.phonetic}}</view>
+        <view class="detail-divider"></view>
+        <view class="detail-row">
+          <text class="detail-label">词性</text>
+          <text class="detail-value">{{drawerWord.partOfSpeech || drawerWord.pos || '—'}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">释义</text>
+          <text class="detail-value">{{drawerWord.definition || drawerWord.chinese || '—'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

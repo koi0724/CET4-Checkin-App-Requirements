@@ -1,0 +1,177 @@
+/**app.wxss**/
+/* 配色方案：
+   背景/卡片底色: #FFF8E1
+   正文文本:       #333333
+   次要文本/注释:  #757575
+   边框/分割线:    #E0E0E0
+   主题色:         #F97316
+*/
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #FFF8E1;
+  box-sizing: border-box;
+}
+
+/* 自定义导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  padding: 60rpx 30rpx 20rpx;
+  background: #FFF8E1;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-back {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #333333;
+}
+
+.nav-title {
+  flex: 1;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-right: 60rpx;
+}
+
+/* 卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin: 0 30rpx 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 按钮 */
+.btn-primary {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: linear-gradient(135deg, #F97316, #EA580C);
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4rpx 16rpx rgba(249, 115, 22, 0.3);
+}
+
+.btn-primary:active {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: #FFF8E1;
+  color: #F97316;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border: 2rpx solid #F97316;
+}
+
+.btn-secondary:active {
+  opacity: 0.8;
+}
+
+/* 状态标记 */
+.badge {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.badge-mastered {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+/* 进度条 */
+.progress-bar {
+  height: 12rpx;
+  background: #E0E0E0;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #F97316, #FB923C);
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+  color: #757575;
+  font-size: 28rpx;
+}
+
+/* 页面容器 */
+.page-container {
+  background: #FFF8E1;
+  min-height: 100vh;
+  padding-bottom: 20rpx;
+}
+
+/* 通用顶部导航（首页样式） */
+.index-header {
+  padding: 60rpx 30rpx 20rpx;
+  background: #FFF8E1;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.greeting-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.greeting-text {
+  display: flex;
+  align-items: baseline;
+}
+
+.greeting {
+  font-size: 32rpx;
+  color: #757575;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-left: 8rpx;
+}
+
+.today-date {
+  font-size: 24rpx;
+  color: #757575;
+  padding-left: 4rpx;
+}

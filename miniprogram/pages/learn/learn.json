@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "swiper-card": "/components/swiper-card/swiper-card"
+  }
+}

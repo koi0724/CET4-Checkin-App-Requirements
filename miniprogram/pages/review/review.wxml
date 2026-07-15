@@ -1,0 +1,63 @@
+<view class="review-page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">◀</view>
+    <view class="nav-title">复习</view>
+    <view class="nav-back" style="visibility:hidden;">◀</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载复习内容中...</text>
+  </view>
+
+  <!-- 已完成复习 -->
+  <view class="finished-container" wx:elif="{{finished}}">
+    <view class="card finished-card">
+      <view class="finished-icon"></view>
+      <view class="finished-title">复习完成！</view>
+      <view class="finished-stats">
+        <view class="stat-item">
+          <text class="stat-num remembered">{{rememberedCount}}</text>
+          <text class="stat-label">记住了</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-num forgotten">{{forgottenCount}}</text>
+          <text class="stat-label">没记住</text>
+        </view>
+      </view>
+      <view class="btn-secondary" bindtap="restart">重新复习</view>
+    </view>
+  </view>
+
+  <!-- 复习卡片区域 -->
+  <view class="review-area" wx:elif="{{!finished && cardWords.length > 0}}">
+    <!-- 滑动卡片 -->
+    <view class="card-wrapper">
+      <swiper-card words="{{cardWords}}" mode="review" bind:swipe="onSwipe" bind:cardsexhausted="onCardsExhausted">
+        <view slot="empty" class="empty-slot">
+          <text class="empty-icon"></text>
+          <text class="empty-text">复习完成</text>
+        </view>
+      </swiper-card>
+    </view>
+
+    <view class="swipe-tips">
+      <view class="tip-item tip-left">
+        <text class="tip-icon"></text>
+        <text class="tip-text">左划记住了</text>
+      </view>
+      <view class="tip-divider"></view>
+      <view class="tip-item tip-right">
+        <text class="tip-icon"></text>
+        <text class="tip-text">右划没记住</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:elif="{{!loading && cardWords.length === 0}}">
+    <text>暂无需要复习的单词</text>
+  </view>
+</view>

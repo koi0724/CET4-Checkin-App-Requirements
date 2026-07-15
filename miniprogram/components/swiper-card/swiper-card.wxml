@@ -1,0 +1,33 @@
+<!-- 滑动卡片组件 -->
+<view class="swiper-card-container" catchtouchstart="onTouchStart" catchtouchmove="onTouchMove" catchtouchend="onTouchEnd">
+  <!-- 卡片 -->
+  <view
+    class="swiper-card {{!isCompleted && currentWord ? '' : 'card-hidden'}} {{isFlipped ? 'flipped' : ''}}"
+    style="transform: translateX({{offsetX}}px) rotate({{rotation}}deg); transition: {{isAnimating ? 'none' : 'transform 0.3s ease'}};"
+  >
+    <!-- 卡片正面 -->
+    <view class="card-face card-front">
+      <view class="card-word">{{currentWord.word}}</view>
+      <view class="card-phonetic">{{currentWord.phonetic}}</view>
+      <view class="card-sound-row">
+        <view class="card-sound-btn" data-sound="uk" bindtap="onPlaySound">英式</view>
+        <view class="card-sound-btn" data-sound="us" bindtap="onPlaySound">美式</view>
+      </view>
+      <view class="card-flip-hint">点击翻面</view>
+    </view>
+    <!-- 卡片背面 -->
+    <view class="card-face card-back">
+      <view class="card-word-back">{{currentWord.word}}</view>
+      <view class="card-pos">{{currentWord.partOfSpeech}}</view>
+      <view class="card-definition">{{currentWord.definition}}</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{isCompleted || !currentWord}}">
+    <slot name="empty">
+      <view class="empty-icon"></view>
+      <view class="empty-text">全部完成！</view>
+    </slot>
+  </view>
+</view>

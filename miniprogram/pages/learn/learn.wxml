@@ -1,0 +1,66 @@
+<!-- pages/learn/learn.wxml -->
+<view class="page-container learn-page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text>◀</text>
+    </view>
+    <view class="nav-title">今日学习</view>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading-state" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在准备单词...</text>
+  </view>
+
+  <!-- 主内容 -->
+  <view class="learn-content" wx:elif="{{!isCompleted}}">
+    <!-- 进度条 -->
+    <view class="progress-section">
+      <view class="progress-info">
+        <text class="progress-label">学习进度</text>
+        <text class="progress-count">{{learnedWords}}/{{totalWords}}</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercent + '%'}};"></view>
+      </view>
+    </view>
+
+    <!-- 卡片区域 -->
+    <view class="learn-area">
+      <view class="card-wrapper">
+        <swiper-card words="{{cardWords}}" bind:swipe="onCardSwipe">
+          <view slot="empty" class="empty-slot">
+            <text class="empty-icon"></text>
+            <text class="empty-text">今日任务完成！！！</text>
+          </view>
+        </swiper-card>
+      </view>
+
+      <!-- 操作提示 -->
+      <view class="swipe-tips">
+        <view class="tip-item tip-left">
+          <text class="tip-icon"></text>
+          <text class="tip-text">左划记住了</text>
+        </view>
+        <view class="tip-divider"></view>
+        <view class="tip-item tip-right">
+          <text class="tip-icon"></text>
+          <text class="tip-text">右划没记住</text>
+        </view>
+      </view>
+
+      <!-- 实时统计 -->
+      <view class="learn-stats">
+        <view class="stat-chip stat-remembered">
+          <text>✅ 记住 {{totalRemembered}}</text>
+        </view>
+        <view class="stat-chip stat-forgotten">
+          <text>❌ 忘记 {{totalForgotten}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

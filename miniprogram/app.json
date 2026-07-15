@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/learn/learn",
+    "pages/review/review",
+    "pages/vocabulary/vocabulary",
+    "pages/profile/profile",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFF8E1",
+    "navigationBarTitleText": "背背能过",
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#F97316",
+    "backgroundColor": "#FFF8E1",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home_unchecked.png",
+        "selectedIconPath": "images/home_checked.png"
+      },
+      {
+        "pagePath": "pages/vocabulary/vocabulary",
+        "text": "搜索",
+        "iconPath": "images/word_list_unchecked.png",
+        "selectedIconPath": "images/word_list_checked.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/mine_unchecked.png",
+        "selectedIconPath": "images/mine_checked.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "useExtendedLib": {
+    "weui": true
+  }
+}

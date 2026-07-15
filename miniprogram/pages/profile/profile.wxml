@@ -1,0 +1,118 @@
+<view class="profile-container">
+  <!-- 顶部导航区 -->
+  <view class="index-header">
+    <view class="greeting-section">
+      <view class="greeting-text">
+        <text class="greeting">{{greeting}}，</text>
+        <text class="user-name">{{nickname}}</text>
+      </view>
+    </view>
+    <view class="today-date">{{todayStr}}</view>
+  </view>
+  <!-- 加载 -->
+  <view class="loading-tip" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 个人信息卡 -->
+    <view class="card profile-card" bindtap="onProfileTap">
+      <view class="profile-avatar">
+        <image class="avatar-img" src="{{userInfo.avatarUrl}}" wx:if="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="avatar-placeholder" wx:else>{{avatarText}}</view>
+      </view>
+      <view class="profile-meta">
+        <text class="profile-nickname">{{userInfo.nickname}}</text>
+        <text class="profile-signature">{{userInfo.signature}}</text>
+      </view>
+      <view class="profile-arrow">›</view>
+    </view>
+
+    <!-- 学习数据卡片 -->
+    <view class="card stats-card">
+      <view class="stats-title">学习数据</view>
+      <view class="stats-grid">
+        <view class="stats-item">
+          <text class="stats-num fire">{{stats.maxConsecutiveDays}}</text>
+          <text class="stats-label">最高连续打卡</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-num">{{stats.totalDays}}</text>
+          <text class="stats-label">累计打卡</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-num">{{stats.totalLearned}}</text>
+          <text class="stats-label">累计学习</text>
+        </view>
+        <view class="stats-item">
+          <text class="stats-num">{{stats.totalMastered}}</text>
+          <text class="stats-label">已掌握</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 设置入口 -->
+    <view class="card menu-card" bindtap="goToSettings">
+      <view class="menu-item-row">
+        <text class="menu-icon">⚙️</text>
+        <text class="menu-text">设置</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 退出登录 -->
+    <view class="card logout-card" bindtap="onLogout">
+      <view class="menu-item-row">
+        <text class="menu-text logout-text">退出登录</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- 详情弹窗 -->
+  <view class="modal-overlay {{showDetailModal ? 'show' : ''}}" bindtap="onCloseModal">
+    <view class="modal-content {{showDetailModal ? 'show' : ''}}" catchtap="onModalContentTap">
+      <!-- 关闭按钮 -->
+      <view class="modal-close" bindtap="onCloseModal">✕</view>
+
+      <!-- 头像 -->
+      <view class="modal-avatar">
+        <image class="modal-avatar-img" src="{{userInfo.avatarUrl}}" wx:if="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <view class="avatar-placeholder large" wx:else>{{avatarText}}</view>
+      </view>
+      <text class="modal-nickname">{{userInfo.nickname}}</text>
+
+      <!-- 信息列表 -->
+      <view class="modal-info-list">
+        <view class="modal-info-row" wx:if="{{userInfo.email}}">
+          <text class="modal-info-label">QQ邮箱：</text>
+          <text class="modal-info-value">{{userInfo.email}}</text>
+        </view>
+        <view class="modal-info-row">
+          <text class="modal-info-label">个性签名：</text>
+          <text class="modal-info-value">{{userInfo.signature}}</text>
+        </view>
+      </view>
+
+      <!-- 学习数据 -->
+      <view class="modal-stats-title">学习数据</view>
+      <view class="modal-stats-grid">
+        <view class="modal-stat-item">
+          <text class="modal-stat-num fire">{{stats.maxConsecutiveDays}}</text>
+          <text class="modal-stat-label">最高连续打卡</text>
+        </view>
+        <view class="modal-stat-item">
+          <text class="modal-stat-num">{{stats.totalDays}}</text>
+          <text class="modal-stat-label">累计打卡</text>
+        </view>
+        <view class="modal-stat-item">
+          <text class="modal-stat-num">{{stats.totalLearned}}</text>
+          <text class="modal-stat-label">累计学习</text>
+        </view>
+        <view class="modal-stat-item">
+          <text class="modal-stat-num">{{stats.totalMastered}}</text>
+          <text class="modal-stat-label">已掌握</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

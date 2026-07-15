@@ -1,0 +1,82 @@
+<!-- pages/index/index.wxml -->
+<view class="page-container index-page">
+  <!-- 顶部导航区 -->
+  <view class="index-header">
+    <view class="greeting-section">
+      <view class="greeting-text">
+        <text class="greeting">{{greeting}}，</text>
+        <text class="user-name">{{nickname}}</text>
+      </view>
+    </view>
+    <view class="today-date">{{todayStr}}</view>
+  </view>
+
+  <!-- 打卡日历卡片 -->
+  <view class="card calendar-card">
+    <view class="calendar-header">
+      <view class="month-nav" bindtap="prevMonth">
+        <text>◀</text>
+      </view>
+      <view class="month-title">{{currentYear}}年{{currentMonth}}月</view>
+      <view class="month-nav" bindtap="nextMonth">
+        <text>▶</text>
+      </view>
+    </view>
+
+    <!-- 星期标题 -->
+    <view class="weekday-row">
+      <view class="weekday" wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="index">{{item}}</view>
+    </view>
+
+    <!-- 日期网格 -->
+    <view class="calendar-grid">
+      <view
+        class="calendar-day {{item.isToday ? 'today' : ''}} {{item.isChecked ? 'checked' : ''}} {{item.isEmpty ? 'empty' : ''}}"
+        wx:for="{{calendarDays}}"
+        wx:key="index"
+      >
+        <view class="day-content" wx:if="{{!item.isEmpty}}">
+          <text class="day-text">{{item.day}}</text>
+          <text class="check-mark" wx:if="{{item.isChecked}}">✓</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 进度卡片 -->
+  <view class="card progress-card">
+    <view class="progress-title">全部进度</view>
+    <view class="progress-stats">
+      <view class="stat-item">
+        <text class="stat-icon"></text>
+        <text class="stat-value">{{maxConsecutiveDays}}</text>
+        <text class="stat-label">最高连续打卡</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-icon"></text>
+        <text class="stat-value">{{totalWords}}</text>
+        <text class="stat-label">累计学习</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-icon"></text>
+        <text class="stat-value">{{totalCheckins}}</text>
+        <text class="stat-label">累计打卡</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮区 -->
+  <view class="action-section">
+    <view class="btn-primary" bindtap="startCheckin">
+      <text wx:if="{{!isCheckingIn && !hasCheckedInToday}}">开始今日打卡</text>
+      <text wx:elif="{{!isCheckingIn && hasCheckedInToday}}">继续学习</text>
+      <text wx:else>加载中...</text>
+    </view>
+
+    <view class="btn-secondary review-btn" bindtap="startReview">
+      <text>开始复习</text>
+    </view>
+  </view>
+</view>

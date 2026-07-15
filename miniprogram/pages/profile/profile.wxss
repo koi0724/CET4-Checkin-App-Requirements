@@ -1,0 +1,295 @@
+.profile-container {
+  background: #FFF8E1;
+  min-height: calc(100vh - 120rpx);
+  padding-bottom: 120rpx;
+}
+
+.loading-tip {
+  text-align: center;
+  padding: 100rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 个人信息卡 */
+.profile-card {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+}
+
+.profile-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #F97316, #EA580C);
+  color: #fff;
+  font-size: 40rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.profile-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-nickname {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.profile-signature {
+  font-size: 24rpx;
+  color: #999;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 400rpx;
+}
+
+.profile-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+  margin-left: 16rpx;
+}
+
+/* 学习数据卡片 */
+.stats-card {
+  padding: 30rpx;
+}
+
+.stats-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 24rpx 16rpx;
+}
+
+.stats-num {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 8rpx;
+}
+
+.stats-num.fire {
+  color: #f59e0b;
+}
+
+.stats-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 菜单卡片 */
+.menu-card {
+  padding: 0;
+}
+
+.menu-item-row {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+}
+
+.menu-icon {
+  font-size: 32rpx;
+  margin-right: 20rpx;
+}
+
+.menu-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333333;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+/* 退出登录 */
+.logout-card {
+  padding: 0;
+  margin-top: 30rpx;
+}
+
+.logout-text {
+  color: #EA580C;
+  text-align: center;
+}
+
+/* 详情弹窗 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  width: 100%;
+  background: #fff;
+  border-radius: 30rpx 30rpx 0 0;
+  padding: 50rpx 40rpx 60rpx;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-content.show {
+  transform: translateY(0);
+}
+
+.modal-close {
+  position: absolute;
+  top: 24rpx;
+  right: 30rpx;
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #999;
+  border-radius: 50%;
+  background: #FFF8E1;
+}
+
+.modal-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 20rpx;
+}
+
+.modal-avatar-img {
+  width: 100%;
+  height: 100%;
+}
+
+.avatar-placeholder.large {
+  font-size: 52rpx;
+}
+
+.modal-nickname {
+  display: block;
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 30rpx;
+}
+
+.modal-info-list {
+  margin-bottom: 30rpx;
+}
+
+.modal-info-row {
+  display: flex;
+  align-items: flex-start;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.modal-info-label {
+  font-size: 26rpx;
+  color: #999;
+  min-width: 140rpx;
+  flex-shrink: 0;
+}
+
+.modal-info-value {
+  font-size: 26rpx;
+  color: #333333;
+  flex: 1;
+}
+
+.modal-stats-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.modal-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.modal-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.modal-stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 6rpx;
+}
+
+.modal-stat-num.fire {
+  color: #f59e0b;
+}
+
+.modal-stat-label {
+  font-size: 22rpx;
+  color: #999;
+}
